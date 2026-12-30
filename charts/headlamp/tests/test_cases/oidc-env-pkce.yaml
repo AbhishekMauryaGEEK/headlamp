@@ -1,0 +1,13 @@
+# Test case for PKCE set through the env list.
+# OIDC_USE_PKCE is defined in the deployment env, so the chart must keep the
+# $(OIDC_USE_PKCE) reference in the -oidc-use-pkce argument.
+config:
+  oidc:
+    secret:
+      create: false
+    externalSecret:
+      enabled: true
+      name: oidc
+env:
+  - name: OIDC_USE_PKCE
+    value: "true"

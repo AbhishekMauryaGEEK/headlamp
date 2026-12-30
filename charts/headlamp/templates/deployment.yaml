@@ -835,8 +835,10 @@ spec:
             # Check if useAccessToken is non false either from env or oidc.config
             - "-oidc-use-access-token=$(OIDC_USE_ACCESS_TOKEN)"
             {{- end }}
-            {{- if or (eq ($oidc.usePKCE | toString) "true") (has $usePKCE (list "true" "__VALUE_FROM__")) }}
+            {{- if has $usePKCE (list "true" "__VALUE_FROM__") }}
             - "-oidc-use-pkce=$(OIDC_USE_PKCE)"
+            {{- else if eq ($oidc.usePKCE | toString) "true" }}
+            - "-oidc-use-pkce"
             {{- end }}
             {{- if or (ne $oidc.meUserInfoURL "") (ne $meUserInfoURL "") }}
             - "-me-user-info-url=$(ME_USER_INFO_URL)"
@@ -855,8 +857,10 @@ spec:
             # Check if callbackURL is non empty either from env or oidc.config
             - "-oidc-callback-url=$(OIDC_CALLBACK_URL)"
             {{- end }}
-            {{- if or (eq ($oidc.usePKCE | toString) "true") (has $usePKCE (list "true" "__VALUE_FROM__")) }}
+            {{- if has $usePKCE (list "true" "__VALUE_FROM__") }}
             - "-oidc-use-pkce=$(OIDC_USE_PKCE)"
+            {{- else if eq ($oidc.usePKCE | toString) "true" }}
+            - "-oidc-use-pkce"
             {{- end }}
             {{- if or (ne $oidc.validatorClientID "") (ne $validatorClientID "") }}
             # Check if validatorClientID is non empty either from env or oidc.config
